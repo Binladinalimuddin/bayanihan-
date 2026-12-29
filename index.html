@@ -2,9 +2,17 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <title>Isla Bayanihan</title>
     <meta name="description" content="A cozy 3D low-poly social game prototype inspired by Filipino barangay life, featuring a jeepney intro, expressive animal villagers, gathering, and real-time Bayanihan world feedback." />
+    <meta name="theme-color" content="#0ea5a5" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Bayanihan" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta property="og:title" content="Isla Bayanihan" />
     <meta property="og:description" content="A cozy 3D low-poly social game prototype inspired by Filipino barangay life, featuring a jeepney intro, expressive animal villagers, gathering, and real-time Bayanihan world feedback." />
     <meta property="og:type" content="website" />
@@ -270,9 +278,135 @@
         transform: scale(0.95);
       }
       #audio-btn:focus-visible,
-      #fullscreen-btn:focus-visible {
+      #fullscreen-btn:focus-visible,
+      #pwa-install-btn:focus-visible {
         outline: 3px solid #f59e0b;
         outline-offset: 2px;
+      }
+
+      /* In-App PWA Install Button (Top-Right beside Fullscreen) */
+      #pwa-install-btn {
+        position: fixed;
+        top: 16px;
+        right: 116px;
+        z-index: 16;
+        height: 42px;
+        padding: 0 13px;
+        border-radius: var(--radius-pill);
+        border: 2px solid rgba(14, 165, 165, 0.28);
+        background: var(--ui-white);
+        color: #0e7c7b;
+        box-shadow: var(--ui-shadow-sm);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        font-family: 'Fredoka', sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      #pwa-install-btn.visible {
+        display: flex;
+      }
+      #pwa-install-btn:hover {
+        transform: scale(1.05);
+      }
+      #pwa-install-btn:active {
+        transform: scale(0.95);
+      }
+
+      /* Subtle Offline Badge below Minimap (shown only when offline) */
+      #offline-pill {
+        position: fixed;
+        top: 214px;
+        right: 16px;
+        z-index: 15;
+        background: rgba(255, 255, 255, 0.96);
+        border-radius: var(--radius-pill);
+        box-shadow: var(--ui-shadow-sm);
+        padding: 6px 12px;
+        display: none;
+        align-items: center;
+        gap: 7px;
+        font-size: 11.5px;
+        font-weight: 700;
+        color: #475569;
+        pointer-events: none;
+      }
+      #offline-pill.visible {
+        display: flex;
+      }
+      #offline-pill .offline-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #f59e0b;
+        flex-shrink: 0;
+      }
+
+      /* iOS Safari Install Guide Modal */
+      #pwa-ios-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 36;
+        background: rgba(15, 23, 42, 0.42);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      #pwa-ios-modal.open {
+        display: flex;
+      }
+      .pwa-ios-card {
+        width: 100%;
+        max-width: 360px;
+        background: var(--ui-white);
+        border-radius: 28px;
+        box-shadow: var(--ui-shadow);
+        padding: 22px 20px 18px;
+        text-align: center;
+      }
+      .pwa-ios-card h3 {
+        margin: 0 0 8px;
+        font-family: 'Fredoka', sans-serif;
+        font-size: 20px;
+        color: var(--ui-text);
+      }
+      .pwa-ios-card p {
+        margin: 0 0 14px;
+        font-size: 13.5px;
+        line-height: 1.5;
+        color: var(--ui-muted);
+      }
+      .pwa-ios-steps {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 16px;
+        text-align: left;
+      }
+      .pwa-ios-step {
+        background: #f8fafc;
+        border-radius: 14px;
+        padding: 9px 12px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ui-text);
+      }
+      #pwa-ios-close-btn {
+        border: none;
+        border-radius: var(--radius-pill);
+        background: #0ea5a5;
+        color: #ffffff;
+        font-family: 'Fredoka', sans-serif;
+        font-size: 14.5px;
+        font-weight: 700;
+        padding: 10px 24px;
+        cursor: pointer;
+        box-shadow: 0 8px 18px rgba(14, 165, 165, 0.28);
       }
 
       /* Compact Top-Right 3D Orbiting Mini-Planet Globe */
@@ -1699,6 +1833,20 @@
           height: 102px;
           padding: 4px;
         }
+        #pwa-install-btn {
+          width: 42px;
+          padding: 0;
+          right: 116px;
+        }
+        #pwa-install-btn .pwa-install-label {
+          display: none;
+        }
+        #offline-pill {
+          top: 174px;
+          right: 12px;
+          padding: 5px 10px;
+          font-size: 10.5px;
+        }
         #minimap-north {
           width: 16px;
           height: 16px;
@@ -1777,6 +1925,16 @@
       </div>
     </header>
 
+    <!-- In-App PWA Install Button -->
+    <button id="pwa-install-btn" type="button" aria-label="Install Isla Bayanihan App" title="Install App">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v12"></path>
+        <path d="m7 10 5 5 5-5"></path>
+        <path d="M5 20h14"></path>
+      </svg>
+      <span class="pwa-install-label">Install</span>
+    </button>
+
     <!-- Fullscreen Toggle -->
     <button id="fullscreen-btn" type="button" aria-label="Toggle full screen" title="Full screen">
       <svg id="fs-icon-enter" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1812,6 +1970,12 @@
       <canvas id="minimap-canvas" width="256" height="256"></canvas>
       <div id="minimap-north" aria-hidden="true">N</div>
     </aside>
+
+    <!-- Subtle Offline Indicator (visible only when offline) -->
+    <div id="offline-pill" role="status" aria-live="polite">
+      <span class="offline-dot" aria-hidden="true"></span>
+      <span>Offline Mode</span>
+    </div>
 
     <!-- Minimalist Inventory Counter Pill -->
     <aside id="inventory-pill" aria-label="Inventory">
@@ -2016,6 +2180,19 @@
       </div>
     </div>
 
+    <!-- iOS Install Guide Modal -->
+    <div id="pwa-ios-modal" role="dialog" aria-modal="true" aria-label="Install Isla Bayanihan on iOS">
+      <div class="pwa-ios-card">
+        <h3>I-install sa Home Screen</h3>
+        <p>Pwede mong gawing full-screen offline app ang Isla Bayanihan sa Safari:</p>
+        <div class="pwa-ios-steps">
+          <div class="pwa-ios-step">1. Pindutin ang <strong>Share</strong> icon sa Safari toolbar.</div>
+          <div class="pwa-ios-step">2. Piliin ang <strong>Add to Home Screen</strong>.</div>
+        </div>
+        <button id="pwa-ios-close-btn" type="button">Sige, gets!</button>
+      </div>
+    </div>
+
     <!-- Smooth Scene Transition Veil -->
     <div id="transition-veil" aria-hidden="true"></div>
 
@@ -2028,8 +2205,9 @@
       </div>
     </div>
 
+    <script type="module" src="/src/pwa-register.ts"></script>
     <script type="module">
-      import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+      import * as THREE from 'three';
 
       function initIslaBayanihan() {
       // ============================================================
@@ -7309,6 +7487,7 @@
         if (state.phase === 'play') {
           touchControls.classList.add('visible');
           controlsHint.classList.add('visible');
+          saveGameState();
         }
       }
 
@@ -7329,6 +7508,7 @@
           }
           syncStarterSubQuestsAndCheck();
         }
+        if (state.phase === 'play') saveGameState();
       }
 
       const starterQuestToggleBtn = document.getElementById('starter-quest-toggle');
@@ -7336,6 +7516,7 @@
         starterQuestToggleBtn.addEventListener('click', () => {
           state.onboarding.questCollapsed = !state.onboarding.questCollapsed;
           updateStarterQuestUI();
+          saveGameState();
         });
       }
 
@@ -7350,6 +7531,7 @@
           state.onboarding.subAmbagChoice = delta > 0 ? 'shared' : 'kept';
           syncStarterSubQuestsAndCheck();
         }
+        if (state.phase === 'play') saveGameState();
         return true;
       }
 
@@ -7905,33 +8087,247 @@
         creatorDragging = false;
       });
 
+      const SAVE_KEY = 'isla_bayanihan_save_v1';
+
+      function saveGameState() {
+        if (state.phase !== 'play') return;
+        try {
+          const payload = {
+            v: 1,
+            savedAt: Date.now(),
+            playerName: state.playerName || 'Maya',
+            playerGender: state.playerGender || 'babae',
+            playerPresetId: state.playerPresetId || 'babae_morena',
+            theme: state.theme || 'baybayin',
+            homeTheme: state.homeTheme || 'baybayin',
+            barangayMeters: { ...state.barangayMeters },
+            inventory: {
+              mangoes: Number(state.inventory.mangoes) || 0,
+              fish: Number(state.inventory.fish) || 0,
+              fishBag: Array.isArray(state.inventory.fishBag) ? state.inventory.fishBag.slice() : [],
+              trashCleaned: Number(state.inventory.trashCleaned) || 0,
+              trashToReport: Number(state.inventory.trashToReport) || 0,
+              coins: Number(state.inventory.coins) || 0,
+            },
+            clockMinutes: Number(state.clockMinutes) || (16 * 60 + 30),
+            inHouse: Boolean(state.inHouse),
+            savedOutdoorPos: { ...(state.savedOutdoorPos || { x: -14.2, z: -1.65 }) },
+            playerPos: {
+              x: Number(player.root.position.x) || 0,
+              z: Number(player.root.position.z) || -17.2,
+              rotY: Number(player.root.rotation.y) || 0,
+            },
+            cousin: {
+              stage: state.cousin.stage,
+              metNpcs: Array.isArray(state.cousin.metNpcs) ? state.cousin.metNpcs.slice() : [],
+              pos: { ...(state.cousin.pos || { x: 2.05, z: -16.2 }) },
+              waitingForPlayer: Boolean(state.cousin.waitingForPlayer),
+            },
+            onboarding: {
+              ...state.onboarding,
+              morningCutsceneActive: false,
+              morningCutscenePhase: state.onboarding.morningCutsceneDone ? 'idle' : 'idle',
+              morningCutsceneTimer: 0,
+            },
+            npcBeats: { ...state.npcBeats },
+          };
+          localStorage.setItem(SAVE_KEY, JSON.stringify(payload));
+        } catch {}
+      }
+
+      function loadSavedGame() {
+        try {
+          const raw = localStorage.getItem(SAVE_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (!parsed || parsed.v !== 1 || !BRGY_INFO[parsed.theme] || !BRGY_INFO[parsed.homeTheme]) return null;
+          return parsed;
+        } catch {
+          return null;
+        }
+      }
+
+      function resumeSavedGame(saveData) {
+        if (!saveData || state.phase === 'transition') return;
+        state.phase = 'transition';
+        closeCharacterCreator();
+        closeDialogue();
+        const veil = document.getElementById('transition-veil');
+        veil.classList.add('active');
+        AudioFX.unlock();
+        AudioFX.horn();
+
+        setTimeout(() => {
+          introGroup.visible = false;
+          document.getElementById('intro-title').classList.add('hidden');
+          document.getElementById('brgy-pill').style.display = 'flex';
+          document.getElementById('inventory-pill').classList.add('visible');
+
+          state.playerName = saveData.playerName || 'Maya';
+          state.playerGender = saveData.playerGender === 'lalaki' ? 'lalaki' : 'babae';
+          state.playerPresetId = saveData.playerPresetId || (state.playerGender === 'lalaki' ? 'lalaki_kayumanggi' : 'babae_morena');
+          applyPlayerAppearance(getPresetById(state.playerGender, state.playerPresetId));
+
+          state.theme = saveData.theme;
+          state.homeTheme = saveData.homeTheme;
+          if (saveData.barangayMeters) {
+            Object.keys(state.barangayMeters).forEach((k) => {
+              if (typeof saveData.barangayMeters[k] === 'number') {
+                state.barangayMeters[k] = Math.max(0, Math.min(100, Math.round(saveData.barangayMeters[k])));
+              }
+            });
+          }
+          state.isVisitor = state.theme !== state.homeTheme;
+          state.bayanihan = state.barangayMeters[state.theme];
+
+          if (saveData.inventory) {
+            const bag = Array.isArray(saveData.inventory.fishBag) ? saveData.inventory.fishBag : [];
+            state.inventory.mangoes = Number(saveData.inventory.mangoes) || 0;
+            state.inventory.fishBag = bag;
+            state.inventory.fish = bag.length || Number(saveData.inventory.fish) || 0;
+            state.inventory.trashCleaned = Number(saveData.inventory.trashCleaned) || 0;
+            state.inventory.trashToReport = Number(saveData.inventory.trashToReport) || 0;
+            state.inventory.coins = Number(saveData.inventory.coins) || 0;
+          }
+
+          if (typeof saveData.clockMinutes === 'number' && Number.isFinite(saveData.clockMinutes)) {
+            state.clockMinutes = ((saveData.clockMinutes % (24 * 60)) + (24 * 60)) % (24 * 60);
+          }
+
+          if (saveData.cousin) {
+            state.cousin.stage = saveData.cousin.stage || 'greeting';
+            state.cousin.metNpcs = Array.isArray(saveData.cousin.metNpcs) ? saveData.cousin.metNpcs.slice() : [];
+            state.cousin.pos = saveData.cousin.pos || { x: 2.05, z: -16.2 };
+            state.cousin.waypoints = [];
+            state.cousin.waitingForPlayer = Boolean(saveData.cousin.waitingForPlayer);
+          }
+          if (saveData.onboarding) {
+            Object.assign(state.onboarding, saveData.onboarding, {
+              morningCutsceneActive: false,
+              morningCutscenePhase: 'idle',
+              morningCutsceneTimer: 0,
+            });
+          }
+          if (saveData.npcBeats) {
+            Object.assign(state.npcBeats, saveData.npcBeats);
+          }
+          if (saveData.savedOutdoorPos) {
+            state.savedOutdoorPos = { ...saveData.savedOutdoorPos };
+          }
+
+          buildBarangayWorld(state.theme, 'paradahan');
+
+          // Hide already-cleaned trash on first restore so Bebang's 0/3 state stays consistent
+          if (state.inventory.trashCleaned > 0) {
+            let toHide = Math.min(3, state.inventory.trashCleaned);
+            for (let i = 0; i < collectibles.length && toHide > 0; i++) {
+              if (collectibles[i].type === 'trash' && collectibles[i].active) {
+                collectibles[i].active = false;
+                collectibles[i].respawnTimer = 45;
+                if (collectibles[i].meshObj && collectibles[i].meshObj.root) {
+                  collectibles[i].meshObj.root.visible = false;
+                }
+                toHide -= 1;
+              }
+            }
+          }
+
+          if (saveData.inHouse) {
+            buildHouseInterior();
+            worldGroup.visible = false;
+            hideAllOutdoorTags();
+            houseGroup.visible = true;
+            state.inHouse = true;
+            state.zoneName = 'Bahay Mo';
+            const bedObj = houseInteractables.find((it) => it.kind === 'house_bed');
+            if (bedObj) {
+              bedObj.text = !state.isVisitor && !state.onboarding.firstSleepDone ? 'E · Sleep to Morning' : 'E · Rest (+1 hr)';
+            }
+            if (indoorCousin) {
+              indoorCousin.root.visible = !state.isVisitor && !state.onboarding.firstSleepDone;
+              indoorCousin.root.position.set(1.38, 0, 1.95);
+              indoorCousin.root.rotation.y = Math.atan2(0 - 1.38, 2.35 - 1.95);
+            }
+            player.root.position.set(0, 0, 2.35);
+            player.root.rotation.y = Math.PI;
+            camera.position.set(9.8, 11.6, 12.15);
+            camera.lookAt(0, 0.9, 2.35);
+          } else if (saveData.playerPos) {
+            const px = Math.max(worldBounds.minX + 0.8, Math.min(worldBounds.maxX - 0.8, Number(saveData.playerPos.x) || 0));
+            const pz = Math.max(worldBounds.minZ + 0.8, Math.min(worldBounds.maxZ - 0.8, Number(saveData.playerPos.z) || -17.2));
+            const py = groundHeightAt(px, pz);
+            player.root.position.set(px, py, pz);
+            player.root.rotation.y = Number(saveData.playerPos.rotY) || 0;
+            state.zoneName = detectZoneName(px, pz);
+            camera.position.set(px + 13.2, py + 15.7, pz + 13.2);
+            camera.lookAt(px, py + 0.9, pz);
+          }
+
+          state.phase = 'play';
+          updateBrgyPillUI();
+          updateBayanihanUI(false);
+          updateInventoryUI();
+          updateIntroChecklistUI();
+          updateStarterQuestUI();
+          syncStarterSubQuestsAndCheck();
+          syncCousinBadge();
+          updateClockUI();
+          updateAtmosphere(10);
+          touchControls.classList.add('visible');
+          controlsHint.classList.add('visible');
+          minimapState.initialized = false;
+          updateOrbitMinimap(0, true);
+          saveGameState();
+
+          setTimeout(() => {
+            veil.classList.remove('active');
+            showToast(`Welcome back, ${state.playerName}!`);
+          }, 140);
+        }, 380);
+      }
+
       function startIntroDialogue() {
         state.introStep = 'barangay';
         closeCharacterCreator();
+        const saved = loadSavedGame();
+        const choices = [];
+        if (saved && saved.playerName) {
+          const homeShort = BRGY_INFO[saved.homeTheme]?.shortLabel || 'Barangay';
+          const pct = Math.round(saved.barangayMeters?.[saved.homeTheme] ?? 50);
+          choices.push({
+            label: `Continue (${saved.playerName})`,
+            sub: `${homeShort} · ${pct}%`,
+            style: 'primary',
+            onClick: () => resumeSavedGame(saved),
+          });
+        }
+        choices.push(
+          {
+            label: 'Brgy. Baybayin',
+            sub: saved ? 'New Game · Beach' : 'Beach',
+            style: saved ? 'warm' : 'primary',
+            onClick: () => pickBarangay('baybayin'),
+          },
+          {
+            label: 'Brgy. Bundok-Tala',
+            sub: 'Hills',
+            style: 'warm',
+            onClick: () => pickBarangay('bundok'),
+          },
+          {
+            label: 'Brgy. Kanto-Buhay',
+            sub: 'Plaza',
+            style: 'dark',
+            onClick: () => pickBarangay('kanto'),
+          }
+        );
         showDialogue({
           speaker: 'Manong Driver · Tamaraw',
           color: '#0EA5A5',
-          text: "Bagong salta? Saang barangay ka bababa—at magpakilala ka na rin pagka-pili mo!",
-          choices: [
-            {
-              label: 'Brgy. Baybayin',
-              sub: 'Beach',
-              style: 'primary',
-              onClick: () => pickBarangay('baybayin'),
-            },
-            {
-              label: 'Brgy. Bundok-Tala',
-              sub: 'Hills',
-              style: 'warm',
-              onClick: () => pickBarangay('bundok'),
-            },
-            {
-              label: 'Brgy. Kanto-Buhay',
-              sub: 'Plaza',
-              style: 'dark',
-              onClick: () => pickBarangay('kanto'),
-            },
-          ],
+          text: saved
+            ? `Balik-byahe, ${saved.playerName}! Itutuloy ba natin ang huli mong laro, o bagong simula sa barangay?`
+            : "Bagong salta? Saang barangay ka bababa—at magpakilala ka na rin pagka-pili mo!",
+          choices,
         });
       }
 
@@ -8013,6 +8409,7 @@
           updateInventoryUI();
           minimapState.initialized = false;
           updateOrbitMinimap(0, true);
+          saveGameState();
 
           setTimeout(() => {
             veil.classList.remove('active');
@@ -8039,6 +8436,7 @@
           state.phase = 'play';
           touchControls.classList.add('visible');
           controlsHint.classList.add('visible');
+          saveGameState();
           setTimeout(() => {
             veil.classList.remove('active');
             const isVis = targetKey !== state.homeTheme;
@@ -12532,7 +12930,78 @@
         renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
       });
 
+      // PWA Install Button & Offline Connectivity UI
+      const pwaInstallBtn = document.getElementById('pwa-install-btn');
+      const offlinePill = document.getElementById('offline-pill');
+      const pwaIosModal = document.getElementById('pwa-ios-modal');
+      const pwaIosCloseBtn = document.getElementById('pwa-ios-close-btn');
+
+      function isIosDevice() {
+        return /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+      }
+      function isStandalonePwa() {
+        return Boolean(
+          window.matchMedia('(display-mode: standalone)').matches ||
+          window.navigator.standalone === true
+        );
+      }
+      function syncPwaInstallUI() {
+        if (!pwaInstallBtn) return;
+        if (isStandalonePwa()) {
+          pwaInstallBtn.classList.remove('visible');
+          return;
+        }
+        const canPrompt = Boolean(window.__islaPwa && window.__islaPwa.deferredPrompt);
+        pwaInstallBtn.classList.toggle('visible', canPrompt || isIosDevice());
+      }
+      function syncOfflineUI() {
+        if (!offlinePill) return;
+        offlinePill.classList.toggle('visible', !navigator.onLine);
+      }
+      if (pwaInstallBtn) {
+        pwaInstallBtn.addEventListener('click', async () => {
+          AudioFX.unlock();
+          AudioFX.click();
+          if (window.__islaPwa && window.__islaPwa.deferredPrompt) {
+            const outcome = await window.__islaPwa.promptInstall();
+            if (outcome === 'accepted') {
+              showToast('Ini-install ang Isla Bayanihan app!');
+            }
+            syncPwaInstallUI();
+          } else if (isIosDevice() && !isStandalonePwa() && pwaIosModal) {
+            pwaIosModal.classList.add('open');
+          }
+        });
+      }
+      if (pwaIosCloseBtn && pwaIosModal) {
+        pwaIosCloseBtn.addEventListener('click', () => pwaIosModal.classList.remove('open'));
+        pwaIosModal.addEventListener('click', (e) => {
+          if (e.target === pwaIosModal) pwaIosModal.classList.remove('open');
+        });
+      }
+      window.addEventListener('isla-pwa-install-state', syncPwaInstallUI);
+      window.addEventListener('isla-pwa-installed', () => {
+        syncPwaInstallUI();
+        showToast('Installed! Pwede na i-launch galing Home Screen!');
+      });
+      window.addEventListener('isla-pwa-offline-ready', () => {
+        showToast('Offline ready! Pwede na laruin kahit walang internet.');
+      });
+      window.addEventListener('online', () => {
+        syncOfflineUI();
+        showToast('Online na ulit!');
+      });
+      window.addEventListener('offline', () => {
+        syncOfflineUI();
+        saveGameState();
+        showToast('Offline Mode — auto-saved sa device mo!');
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') saveGameState();
+      });
+
       window.addEventListener('pagehide', () => {
+        saveGameState();
         stopLoop();
         try {
           renderer.dispose();
@@ -12540,11 +13009,16 @@
       });
 
       // Kick off the game in warm 4:30 PM hapon light!
+      syncPwaInstallUI();
+      syncOfflineUI();
       updateClockUI();
       updateAtmosphere(10);
       updateBayanihanUI(false);
       startIntroDialogue();
       lastTime = performance.now();
+      setInterval(() => {
+        if (state.phase === 'play') saveGameState();
+      }, 15000);
       tick();
       }
 
